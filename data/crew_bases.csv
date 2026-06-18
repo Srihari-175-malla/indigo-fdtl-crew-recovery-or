@@ -1,0 +1,5 @@
+base,city,tier,pilot_headcount_pool,crew_sets_pool,reserve_eligible_sets,weekly_base_retainer_inr,regular_block_pay_per_hr_inr,overtime_multiplier,overtime_threshold_hrs_week,reserve_standby_cost_per_day_inr,reserve_callout_fee_inr,deadhead_cost_per_hr_inr,deadhead_ticket_fixed_inr,hotel_layover_cost_inr,winter_fog_risk_index
+DEL,New Delhi,Primary Mega-Hub,44,22,6,195000,9200,1.5,22.0,18500,9500,5200,4800,7500,0.92
+BOM,Mumbai,Primary Hub,36,18,5,202000,9600,1.5,22.0,19200,10000,5400,5000,8200,0.25
+BLR,Bengaluru,Primary Hub,32,16,4,188000,8900,1.5,22.0,17600,9000,5000,4600,6900,0.38
+HYD,Hyderabad,Regional Hub,28,14,4,182000,8600,1.5,22.0,16800,8500,4800,4400,6400,0.28

@@ -1,0 +1,15 @@
+event_id,event_type,airport,target_flight_id,crew_base_affected,delay_min,severity,description
+FOG_01,weather_fog_delay,DEL,6E216,DEL,180,High,Dense CAT-IIIB fog at DEL delays 6E216 (DEL->BOM) by 180 min
+FOG_02,weather_fog_delay,DEL,6E204,DEL,150,High,Dense CAT-IIIB fog at DEL delays 6E204 (AMD->DEL) by 150 min
+FOG_03,weather_fog_delay,DEL,6E220,DEL,135,High,Dense CAT-IIIB fog at DEL delays 6E220 (DEL->HYD) by 135 min
+FOG_04,weather_fog_delay,DEL,6E228,DEL,165,High,Dense CAT-IIIB fog at DEL delays 6E228 (BLR->DEL) by 165 min
+FOG_05,weather_fog_delay,DEL,6E234,DEL,120,Medium,Dense CAT-IIIB fog at DEL delays 6E234 (DEL->BOM) by 120 min
+FOG_06,weather_fog_delay,DEL,6E237,DEL,105,Medium,Dense CAT-IIIB fog at DEL delays 6E237 (DEL->CCU) by 105 min
+FOG_07,weather_fog_delay,DEL,6E232,DEL,95,Medium,Dense CAT-IIIB fog at DEL delays 6E232 (AMD->DEL) by 95 min
+FOG_08,weather_fog_delay,DEL,6E229,DEL,110,Medium,Dense CAT-IIIB fog at DEL delays 6E229 (DEL->CCU) by 110 min
+ATC_01,atc_congestion_delay,BOM,6E240,BOM,75,Medium,Downstream ATC flow control at BOM delays 6E240 (BOM->COK) by 75 min
+ATC_02,atc_congestion_delay,BLR,6E243,BLR,65,Medium,Downstream ATC flow control at BLR delays 6E243 (BLR->AMD) by 65 min
+SICK_01,crew_sick_call,DEL,6E249,DEL,0,Critical,Unplanned pilot sick call at DEL affecting duty starting 6E249 (DEL->AMD)
+SICK_02,crew_sick_call,BOM,6E217,BOM,0,Critical,Unplanned pilot sick call at BOM affecting duty starting 6E217 (BOM->AMD)
+SICK_03,crew_sick_call,BLR,6E247,BLR,0,Critical,Unplanned pilot sick call at BLR affecting duty starting 6E247 (BLR->CCU)
+SICK_04,crew_sick_call,HYD,6E231,HYD,0,Critical,Unplanned pilot sick call at HYD affecting duty starting 6E231 (HYD->AMD)

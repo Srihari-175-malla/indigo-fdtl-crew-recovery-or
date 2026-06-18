@@ -1,0 +1,67 @@
+{
+  "metadata": {
+    "source_anchor": "DGCA CAR Section 7, Series J, Part III (Public Regulatory Framework)",
+    "incident_anchor": "December 2025 IndiGo FDTL disruption (2,507 cancellations, 1,852 delays)",
+    "penalty_anchor_inr_crore": {
+      "one_time_systemic_penalty": 1.8,
+      "daily_non_compliance_penalty": 0.3,
+      "total_penalty_68_days": 22.2,
+      "bank_guarantee_required": 50.0,
+      "announcement_month": "2026-01"
+    },
+    "indigo_scale_anchor_mar_2026": {
+      "domestic_market_share_pct": 64.0,
+      "pilots_total": 5786,
+      "cabin_crew_total": 11203
+    },
+    "data_disclaimer": "Flight schedule, leg revenues, and unit pilot costs are simulated operational data calibrated to public DGCA rules and industry narrow-body benchmarks; not proprietary airline data."
+  },
+  "legacy": {
+    "label": "Legacy FDTL",
+    "night_window_start_min": 0,
+    "night_window_end_min": 300,
+    "max_night_landings_per_duty": 6,
+    "max_consecutive_night_duties": 3,
+    "max_daily_flight_time_min": 600,
+    "max_daily_flight_time_night_min": 480,
+    "max_daily_fdp_day_min": 780,
+    "max_daily_fdp_3_4_landings_min": 720,
+    "max_daily_fdp_5_6_landings_min": 660,
+    "max_daily_fdp_night_min": 600,
+    "max_legs_per_duty": 5,
+    "min_turnaround_min": 40,
+    "min_crew_connection_min": 45,
+    "briefing_pre_dep_min": 45,
+    "debrief_post_arr_min": 30,
+    "min_daily_rest_min": 720,
+    "min_daily_rest_after_night_min": 720,
+    "weekly_rest_regular_hours": 36,
+    "weekly_rest_enhanced_hours": 48,
+    "night_duties_trigger_enhanced_rest": 4,
+    "max_7day_flight_time_hours": 35.0
+  },
+  "revised": {
+    "label": "Revised CAR 7/J/III",
+    "night_window_start_min": 0,
+    "night_window_end_min": 360,
+    "max_night_landings_per_duty": 2,
+    "max_consecutive_night_duties": 2,
+    "max_daily_flight_time_min": 600,
+    "max_daily_flight_time_night_min": 480,
+    "max_daily_fdp_day_min": 780,
+    "max_daily_fdp_3_4_landings_min": 720,
+    "max_daily_fdp_5_6_landings_min": 660,
+    "max_daily_fdp_night_min": 600,
+    "max_legs_per_duty": 5,
+    "min_turnaround_min": 40,
+    "min_crew_connection_min": 45,
+    "briefing_pre_dep_min": 45,
+    "debrief_post_arr_min": 30,
+    "min_daily_rest_min": 720,
+    "min_daily_rest_after_night_min": 840,
+    "weekly_rest_regular_hours": 48,
+    "weekly_rest_enhanced_hours": 60,
+    "night_duties_trigger_enhanced_rest": 4,
+    "max_7day_flight_time_hours": 35.0
+  }
+}
