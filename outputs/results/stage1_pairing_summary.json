@@ -1,0 +1,86 @@
+{
+  "legacy": {
+    "regime": "legacy",
+    "label": "Legacy FDTL",
+    "converged": true,
+    "cg_iterations": 27,
+    "total_pairings_generated": 220,
+    "columns_selected_ip": 22,
+    "pilot_equivalents_daily": 44,
+    "initial_lp_obj_inr": 5009816.69,
+    "final_lp_obj_inr": 1646236.68,
+    "lp_cost_reduction_pct": 67.14,
+    "final_ip_obj_inr": 1646236.68,
+    "ip_status": "Optimal",
+    "integrality_gap_pct": 0.0,
+    "uncovered_legs": 0,
+    "overcovered_legs_implicit_dh": 0,
+    "slack_sum": 0.0,
+    "total_block_hours": 125.08,
+    "total_fdp_hours": 185.28,
+    "avg_block_hours_per_pairing": 5.69,
+    "avg_fdp_hours_per_pairing": 8.42,
+    "avg_crew_utilization_pct": 67.51,
+    "deadhead_pairings_count": 1,
+    "total_deadhead_cost_inr": 21600.0,
+    "night_duty_pairings_count": 6,
+    "base_allocation_crew_sets": {
+      "DEL": 9,
+      "BOM": 6,
+      "BLR": 4,
+      "HYD": 3
+    },
+    "dual_summary_inr": {
+      "min": 0.0,
+      "mean": 22864.4,
+      "max": 70200.0
+    },
+    "solve_time_sec": 1.35
+  },
+  "revised": {
+    "regime": "revised",
+    "label": "Revised CAR 7/J/III",
+    "converged": true,
+    "cg_iterations": 21,
+    "total_pairings_generated": 190,
+    "columns_selected_ip": 25,
+    "pilot_equivalents_daily": 50,
+    "initial_lp_obj_inr": 5056750.02,
+    "final_lp_obj_inr": 1926681.67,
+    "lp_cost_reduction_pct": 61.9,
+    "final_ip_obj_inr": 1926681.67,
+    "ip_status": "Optimal",
+    "integrality_gap_pct": 0.0,
+    "uncovered_legs": 0,
+    "overcovered_legs_implicit_dh": 1,
+    "slack_sum": 0.0,
+    "total_block_hours": 126.33,
+    "total_fdp_hours": 199.07,
+    "avg_block_hours_per_pairing": 5.05,
+    "avg_fdp_hours_per_pairing": 7.96,
+    "avg_crew_utilization_pct": 63.46,
+    "deadhead_pairings_count": 8,
+    "total_deadhead_cost_inr": 157500.0,
+    "night_duty_pairings_count": 12,
+    "base_allocation_crew_sets": {
+      "DEL": 10,
+      "BOM": 6,
+      "BLR": 7,
+      "HYD": 2
+    },
+    "dual_summary_inr": {
+      "min": 0.0,
+      "mean": 26759.47,
+      "max": 79425.0
+    },
+    "solve_time_sec": 1.04
+  },
+  "delta": {
+    "pairing_cost_diff_inr_daily": 280444.99,
+    "pairing_cost_increase_pct": 17.04,
+    "crew_sets_diff_daily": 3,
+    "incremental_crew_pct": 13.64,
+    "deadhead_cost_diff_inr_daily": 135900.0,
+    "utilization_diff_pp": -4.05
+  }
+}
