@@ -1,0 +1,157 @@
+{
+  "legacy": {
+    "total_active_crew_sets": 31,
+    "total_pilots_equivalent": 62,
+    "total_weekly_cost_inr": 14923750.5,
+    "avg_weekly_block_hours": 28.24,
+    "avg_off_days_per_week": 2.03,
+    "total_overtime_hours": 193.75,
+    "enhanced_rest_crew_sets": 2,
+    "all_optimal": true,
+    "total_uncovered": 0.0,
+    "per_base": [
+      {
+        "base": "DEL",
+        "status": "Optimal",
+        "daily_pairings": 9,
+        "crew_sets_active": 12,
+        "pilot_equivalents": 24,
+        "weekly_cost_inr": 6405756.0,
+        "total_overtime_hours": 118.62,
+        "enhanced_rest_crew_sets": 0,
+        "uncovered_pairing_days": 0.0,
+        "bidlines_pool": 2600,
+        "solve_time_sec": 18.76
+      },
+      {
+        "base": "BOM",
+        "status": "Optimal",
+        "daily_pairings": 6,
+        "crew_sets_active": 8,
+        "pilot_equivalents": 16,
+        "weekly_cost_inr": 4122800.0,
+        "total_overtime_hours": 56.75,
+        "enhanced_rest_crew_sets": 2,
+        "uncovered_pairing_days": 0.0,
+        "bidlines_pool": 2600,
+        "solve_time_sec": 25.72
+      },
+      {
+        "base": "BLR",
+        "status": "Optimal",
+        "daily_pairings": 4,
+        "crew_sets_active": 6,
+        "pilot_equivalents": 12,
+        "weekly_cost_inr": 2348145.5,
+        "total_overtime_hours": 3.57,
+        "enhanced_rest_crew_sets": 0,
+        "uncovered_pairing_days": 0.0,
+        "bidlines_pool": 1600,
+        "solve_time_sec": 25.38
+      },
+      {
+        "base": "HYD",
+        "status": "Optimal",
+        "daily_pairings": 3,
+        "crew_sets_active": 5,
+        "pilot_equivalents": 10,
+        "weekly_cost_inr": 2047049.0,
+        "total_overtime_hours": 14.81,
+        "enhanced_rest_crew_sets": 0,
+        "uncovered_pairing_days": 0.0,
+        "bidlines_pool": 1600,
+        "solve_time_sec": 0.71
+      }
+    ]
+  },
+  "revised": {
+    "total_active_crew_sets": 37,
+    "total_pilots_equivalent": 74,
+    "total_weekly_cost_inr": 15664286.0,
+    "avg_weekly_block_hours": 23.9,
+    "avg_off_days_per_week": 2.27,
+    "total_overtime_hours": 87.53,
+    "enhanced_rest_crew_sets": 3,
+    "all_optimal": true,
+    "total_uncovered": 0.0,
+    "per_base": [
+      {
+        "base": "DEL",
+        "status": "Optimal",
+        "daily_pairings": 10,
+        "crew_sets_active": 15,
+        "pilot_equivalents": 30,
+        "weekly_cost_inr": 6710524.0,
+        "total_overtime_hours": 57.84,
+        "enhanced_rest_crew_sets": 0,
+        "uncovered_pairing_days": 0.0,
+        "bidlines_pool": 2600,
+        "solve_time_sec": 25.56
+      },
+      {
+        "base": "BOM",
+        "status": "Optimal",
+        "daily_pairings": 6,
+        "crew_sets_active": 9,
+        "pilot_equivalents": 18,
+        "weekly_cost_inr": 3712464.0,
+        "total_overtime_hours": 2.68,
+        "enhanced_rest_crew_sets": 1,
+        "uncovered_pairing_days": 0.0,
+        "bidlines_pool": 2600,
+        "solve_time_sec": 3.7
+      },
+      {
+        "base": "BLR",
+        "status": "Optimal",
+        "daily_pairings": 7,
+        "crew_sets_active": 10,
+        "pilot_equivalents": 20,
+        "weekly_cost_inr": 3963223.0,
+        "total_overtime_hours": 14.26,
+        "enhanced_rest_crew_sets": 1,
+        "uncovered_pairing_days": 0.0,
+        "bidlines_pool": 2600,
+        "solve_time_sec": 0.8
+      },
+      {
+        "base": "HYD",
+        "status": "Optimal",
+        "daily_pairings": 2,
+        "crew_sets_active": 3,
+        "pilot_equivalents": 6,
+        "weekly_cost_inr": 1278075.0,
+        "total_overtime_hours": 12.75,
+        "enhanced_rest_crew_sets": 1,
+        "uncovered_pairing_days": 0.0,
+        "bidlines_pool": 581,
+        "solve_time_sec": 2.0
+      }
+    ]
+  },
+  "delta": {
+    "extra_crew_sets": 6,
+    "extra_pilots_equiv": 12,
+    "headcount_increase_pct": 19.35,
+    "weekly_cost_diff_inr": 740535.5,
+    "weekly_cost_increase_pct": 4.96
+  },
+  "monte_carlo_reserve": {
+    "trials": 500,
+    "seed": 42,
+    "variance_reduction": "Common Random Numbers (CRN) across all reserve ratios",
+    "weekly_fixed_cost_per_reserve_set_inr": 348987.5,
+    "est_cancel_cost_per_unabsorbed_pairing_inr": 2611531.94,
+    "mean_weekly_breaches": 3.24,
+    "optimal_reserve_buffer_pct": 17.5,
+    "optimal_reserve_crew_sets": 6.47,
+    "optimal_reserve_pilots_equiv": 13,
+    "optimal_expected_total_cost_wk_inr": 3444113.6,
+    "optimal_p95_total_cost_wk_inr": 8269757.95,
+    "optimal_absorption_rate_pct": 87.42,
+    "p95_risk_averse_buffer_pct": 22.5,
+    "p95_risk_averse_total_cost_wk_inr": 3605652.54,
+    "savings_vs_5pct_underbuffered_wk_inr": 2799883.51,
+    "savings_vs_5pct_underbuffered_pct": 44.84
+  }
+}
