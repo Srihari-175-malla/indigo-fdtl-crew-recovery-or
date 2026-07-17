@@ -1,0 +1,37 @@
+flight_id,origin,destination,orig_pairing,disruption_reason,est_pax,recovery_action,assigned_resource,resource_type,resource_base,delay_min,pax_disruption_min,cancel_cost_avoided_inr
+6E220,DEL,HYD,P0083,fog_delay_cascade,199,Delayed & Recovered (Original Crew),ORIG_P0083,original_crew,DEL,135,26865,1833000
+6E221,HYD,BLR,P0083,fog_delay_cascade,195,Reserve Callout,RSV_HYD_02,reserve,HYD,125,24375,1939000
+6E222,BLR,HYD,P0083,fog_delay_cascade,186,Reserve Callout,RSV_HYD_02,reserve,HYD,115,21390,1420000
+6E242,HYD,BOM,P0083,fog_delay_cascade,165,Delayed & Recovered (Original Crew),ORIG_P0083,original_crew,DEL,100,16500,1529000
+6E202,AMD,BOM,P0084,fog_delay_cascade,150,Cancelled,NONE,cancelled,-,0,54000,0
+6E203,BOM,AMD,P0084,fog_delay_cascade,154,Reserve Callout,RSV_BOM_01,reserve,BOM,0,0,1096000
+6E204,AMD,DEL,P0084,fog_delay_cascade,162,Reserve Callout,RSV_BOM_01,reserve,BOM,150,24300,1239000
+6E231,HYD,AMD,P0086,sick_call,152,Deadhead + Operate,RSV_BLR_01,reserve,BLR,0,0,943000
+6E232,AMD,DEL,P0086,sick_call,170,Deadhead + Operate,RSV_BLR_01,reserve,BLR,95,16150,964000
+6E233,DEL,HYD,P0086,sick_call,156,Crew Swap,ORIG_P0088,original_crew,BLR,85,13260,1719000
+6E243,BLR,AMD,P0088,fog_delay_cascade,188,Reserve Callout,RSV_BLR_02,reserve,BLR,65,12220,1385000
+6E244,AMD,BOM,P0088,fog_delay_cascade,211,Deadhead + Operate,RSV_DEL_03,reserve,DEL,55,11605,1776000
+6E245,BOM,BLR,P0088,fog_delay_cascade,208,Reserve Callout,RSV_DEL_01,reserve,DEL,45,9360,2222000
+6E246,HYD,BLR,P0091,sick_call,210,Reserve Callout,RSV_HYD_01,reserve,HYD,0,0,1996000
+6E247,BLR,CCU,P0091,sick_call,211,Reserve Callout,RSV_HYD_01,reserve,HYD,0,0,1535000
+6E248,CCU,HYD,P0091,sick_call,209,Reserve Callout,RSV_HYD_01,reserve,HYD,0,0,1554000
+6E249,DEL,AMD,P0092,sick_call,158,Reserve Callout,RSV_BOM_01,reserve,BOM,0,0,1030000
+6E250,AMD,HYD,P0092,sick_call,175,Reserve Callout,RSV_BOM_02,reserve,BOM,0,0,1092000
+6E251,HYD,DEL,P0092,sick_call,161,Crew Swap,ORIG_P0098,original_crew,DEL,0,0,1661000
+6E205,BLR,COK,P0096,fdtl_timeout,182,Delayed & Recovered (Original Crew),ORIG_P0096,original_crew,BLR,15,2730,1439000
+6E206,COK,BLR,P0096,fdtl_timeout,191,Delayed & Recovered (Original Crew),ORIG_P0096,original_crew,BLR,15,2865,1361000
+6E228,BLR,DEL,P0096,fdtl_timeout,189,Crew Swap,ORIG_P0088,original_crew,BLR,165,31185,1704000
+6E234,DEL,BOM,P0097,fog_delay_cascade,160,Reserve Callout,RSV_DEL_01,reserve,DEL,120,19200,1752000
+6E235,BOM,BLR,P0097,fog_delay_cascade,170,Delayed & Recovered (Original Crew),ORIG_P0097,original_crew,DEL,105,17850,1622000
+6E236,BLR,DEL,P0097,fog_delay_cascade,153,Delayed & Recovered (Original Crew),ORIG_P0097,original_crew,DEL,95,14535,1402000
+6E237,DEL,CCU,P0098,fog_delay_cascade,156,Delayed & Recovered (Original Crew),ORIG_P0098,original_crew,DEL,105,16380,955000
+6E238,CCU,HYD,P0098,fog_delay_cascade,160,Delayed & Recovered (Original Crew),ORIG_P0098,original_crew,DEL,100,16000,1056000
+6E239,HYD,DEL,P0098,fog_delay_cascade,161,Crew Swap,ORIG_P0088,original_crew,BLR,80,12880,1726000
+6E223,HYD,DEL,P0106,fog_delay_cascade,199,Delayed & Recovered (Original Crew),ORIG_P0106,original_crew,BOM,50,9950,1709000
+6E240,BOM,COK,P0106,fog_delay_cascade,151,Delayed & Recovered (Original Crew),ORIG_P0106,original_crew,BOM,75,11325,888000
+6E241,COK,HYD,P0106,fog_delay_cascade,154,Delayed & Recovered (Original Crew),ORIG_P0106,original_crew,BOM,65,10010,1146000
+6E229,DEL,CCU,P0137,fog_delay_cascade,196,Delayed & Recovered (Original Crew),ORIG_P0137,original_crew,DEL,110,21560,1282000
+6E230,CCU,DEL,P0137,fog_delay_cascade,187,Delayed & Recovered (Original Crew),ORIG_P0137,original_crew,DEL,105,19635,1296000
+6E216,DEL,BOM,P0157,sick_call,159,Crew Swap,ORIG_P0097,original_crew,DEL,180,28620,1379000
+6E217,BOM,AMD,P0157,sick_call,146,Reserve Callout,RSV_BOM_02,reserve,BOM,165,24090,1132000
+6E218,AMD,BOM,P0157,sick_call,168,Reserve Callout,RSV_BLR_02,reserve,BLR,150,25200,999000

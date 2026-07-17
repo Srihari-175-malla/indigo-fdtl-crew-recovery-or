@@ -1,0 +1,47 @@
+{
+  "scenario": "DEL Winter Fog Wave + 2 ATC Delays + 4 Hub Pilot Sick Calls",
+  "disrupted_pairings_count": 12,
+  "sick_call_pairings_count": 4,
+  "fdtl_timeout_pairings_count": 1,
+  "disrupted_flights_count": 36,
+  "recovery_resources_total": 18,
+  "reserve_standby_available": 10,
+  "recovery_chains_generated": 1046,
+  "baseline_naive_fifo": {
+    "flights_cancelled": 36,
+    "flights_saved": 0,
+    "total_cost_inr": 50973000.0,
+    "pax_disruption_minutes": 2268720.0
+  },
+  "milp_recovery": {
+    "status": "Optimal",
+    "solve_time_sec": 0.103,
+    "flights_cancelled": 1,
+    "flights_saved": 35,
+    "action_breakdown": {
+      "Reserve Callout": 14,
+      "Delayed & Recovered (Original Crew)": 13,
+      "Crew Swap": 5,
+      "Deadhead + Operate": 3,
+      "Cancelled": 1
+    },
+    "total_cost_inr": 7143100.84,
+    "cost_breakdown_inr": {
+      "cancellation_refund_inr": 1192000.0,
+      "pax_delay_cost_inr": 5520480.0,
+      "reserve_callout_inr": 74000.0,
+      "incremental_block_pay_inr": 310654.18,
+      "deadhead_cost_inr": 23466.66,
+      "swap_admin_inr": 22500.0
+    },
+    "pax_disruption_minutes": 514040.0
+  },
+  "impact": {
+    "flights_saved_pct": 97.22,
+    "cancellation_cost_avoided_inr": 49781000.0,
+    "net_cost_avoided_inr": 43829899.16,
+    "net_cost_reduction_pct": 85.99,
+    "pax_disruption_min_cut": 1754680.0,
+    "pax_disruption_min_cut_pct": 77.34
+  }
+}
