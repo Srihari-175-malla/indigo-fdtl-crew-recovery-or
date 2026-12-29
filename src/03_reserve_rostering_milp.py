@@ -22,6 +22,8 @@ from __future__ import annotations
 
 import json
 import math
+import re
+import tempfile
 import time
 from pathlib import Path
 from typing import Dict, List, Tuple
@@ -275,9 +277,38 @@ def solve_base_roster(
     for (p, d), cols in slot_to_cols.items():
         prob += pulp.lpSum(y[i] for i in cols) == 1, f"cov_{p}_{d}"
 
-    solver = pulp.PULP_CBC_CMD(msg=False, timeLimit=25)
-    prob.solve(solver)
-    status = pulp.LpStatus[prob.status]
+    with tempfile.NamedTemporaryFile(mode="w+", suffix=".log", delete=False) as tf:
+        log_path = Path(tf.name)
+    try:
+        solver = pulp.PULP_CBC_CMD(msg=False, timeLimit=25, logPath=str(log_path))
+        prob.solve(solver)
+        cbc_log = log_path.read_text(encoding="utf-8", errors="replace")
+    finally:
+        log_path.unlink(missing_ok=True)
+
+    raw_status = pulp.LpStatus[prob.status]
+    time_limit_hit = "Stopped on time limit" in cbc_log
+    m_obj = re.search(r"Objective value:\s*([0-9eE.+\-]+)", cbc_log)
+    m_lb = re.search(r"Lower bound:\s*([0-9eE.+\-]+)", cbc_log)
+    m_gap = re.search(r"Gap:\s*([0-9eE.+\-]+)", cbc_log)
+    proven_opt = ("Optimal - objective value" in cbc_log) and not time_limit_hit
+
+    lower_bound = float(m_lb.group(1)) if m_lb else None
+    incumbent = float(m_obj.group(1)) if m_obj else None
+    if proven_opt:
+        status = "Optimal"
+        gap_pct = 0.0
+    elif time_limit_hit:
+        status = "Time-limited"
+        if incumbent and lower_bound is not None and abs(incumbent) > 1e-9:
+            gap_pct = round(abs(incumbent - lower_bound) / abs(incumbent) * 100.0, 2)
+        elif m_gap:
+            gap_pct = round(float(m_gap.group(1)) * 100.0, 2)
+        else:
+            gap_pct = None
+    else:
+        status = raw_status
+        gap_pct = 0.0 if raw_status == "Optimal" else None
 
     chosen_idx = [i for i in range(len(bidlines)) if (pulp.value(y[i]) or 0.0) > 0.5]
     chosen = [bidlines[i] for i in chosen_idx]
@@ -310,6 +341,10 @@ def solve_base_roster(
     res = {
         "base": base,
         "status": status,
+        "proven_optimal": bool(proven_opt),
+        "time_limit_hit": bool(time_limit_hit),
+        "mip_gap_pct": gap_pct,
+        "lower_bound_inr": round(lower_bound, 2) if lower_bound is not None else None,
         "daily_pairings": n_p,
         "crew_sets_active": len(chosen),
         "pilot_equivalents": len(chosen) * 2,
@@ -697,8 +732,12 @@ def main() -> None:
     plot_stage2(roster_leg_df, roster_rev_df, mc_df, mc_sum, CHART_DIR / "02_reserve_buffer_tradeoff.png")
 
     print("[03_reserve_rostering_milp] Completed 7-Day Bidline Rostering MILP + 500-Trial Monte Carlo.")
-    print(f"  - Legacy FDTL        : {tot_sets_leg} crew sets ({tot_sets_leg*2} pilots) | ₹{tot_cost_leg:,.0f}/wk | avg {summary['legacy']['avg_weekly_block_hours']:.1f}h blk | {summary['legacy']['avg_off_days_per_week']:.2f} off days | opt={summary['legacy']['all_optimal']} | uncov={summary['legacy']['total_uncovered']}")
-    print(f"  - Revised CAR 7/J/III: {tot_sets_rev} crew sets ({tot_sets_rev*2} pilots) | ₹{tot_cost_rev:,.0f}/wk | avg {summary['revised']['avg_weekly_block_hours']:.1f}h blk | {summary['revised']['avg_off_days_per_week']:.2f} off days | opt={summary['revised']['all_optimal']} | uncov={summary['revised']['total_uncovered']}")
+    print(f"  - Legacy FDTL        : {tot_sets_leg} crew sets ({tot_sets_leg*2} pilots) | ₹{tot_cost_leg:,.0f}/wk | avg {summary['legacy']['avg_weekly_block_hours']:.1f}h blk | {summary['legacy']['avg_off_days_per_week']:.2f} off days | all_opt={summary['legacy']['all_optimal']} | uncov={summary['legacy']['total_uncovered']}")
+    print(f"  - Revised CAR 7/J/III: {tot_sets_rev} crew sets ({tot_sets_rev*2} pilots) | ₹{tot_cost_rev:,.0f}/wk | avg {summary['revised']['avg_weekly_block_hours']:.1f}h blk | {summary['revised']['avg_off_days_per_week']:.2f} off days | all_opt={summary['revised']['all_optimal']} | uncov={summary['revised']['total_uncovered']}")
+    for reg_k, rlist in [("Legacy", res_leg_list), ("Revised", res_rev_list)]:
+        for br in rlist:
+            g_str = f"{br['mip_gap_pct']:.2f}%" if br.get("mip_gap_pct") is not None else "N/A"
+            print(f"      [{reg_k} {br['base']}] status={br['status']} | gap={g_str} | time={br['solve_time_sec']:.2f}s")
     print(f"  - Roster Delta       : +{summary['delta']['extra_crew_sets']} crew sets ({summary['delta']['headcount_increase_pct']:+.1f}%) | +₹{summary['delta']['weekly_cost_diff_inr']:,.0f}/wk ({summary['delta']['weekly_cost_increase_pct']:+.1f}%)")
     print(f"  - Optimal Reserve    : {mc_sum['optimal_reserve_buffer_pct']:.1f}% ({mc_sum['optimal_reserve_pilots_equiv']} pilots) | Mean ₹{mc_sum['optimal_expected_total_cost_wk_inr']:,.0f}/wk | P95 ₹{mc_sum['optimal_p95_total_cost_wk_inr']:,.0f}/wk | {mc_sum['optimal_absorption_rate_pct']:.1f}% absorbed")
 

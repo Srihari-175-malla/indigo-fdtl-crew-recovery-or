@@ -53,7 +53,7 @@ $$\bar{c}_p = c_p - \sum_{f \in p^{\text{op}}} \pi_f$$
 
 ### Why Bidline Set-Partitioning Beat Pilot-Index MILP
 - An initial pilot-indexed formulation `x[i, p, d]` suffers from **`M!` permutation symmetry** across indistinguishable pilot slots (e.g. `22!` ways to relabel crews at DEL), causing CBC branch-and-bound timeouts.
-- **Pure-OR fix (Dantzig-Wolfe / Pattern Reformulation):** Pre-generate exact FDTL-legal cyclic 7-day crew lines (*bidlines*) per base and solve a **Set-Partitioning MILP** ($\sum_{r \ni (p,d)} y_r = 1$). Result: **zero symmetry**, **zero uncovered slots**, **all 8 base×regime MILPs solved to proven `Optimal`**!
+- **Pure-OR fix (Dantzig-Wolfe / Pattern Reformulation):** Pre-generate exact FDTL-legal cyclic 7-day crew lines (*bidlines*) per base and solve a **Set-Partitioning MILP** ($\sum_{r \ni (p,d)} y_r = 1$). Result: **zero symmetry**, **zero uncovered slots**, **5/8 base×regime MILPs solved to proven `Optimal`**; the remaining 3 hit the 25s time limit with tight feasible gaps (Legacy `BOM` `0.80%`, Legacy `BLR` `2.80%`, Revised `DEL` `1.49%`).
 - **Block-Angular Decomposition:** Because pilots are domiciled at `DEL`, `BOM`, `BLR`, or `HYD`, rostering decomposes into 4 independent per-base MILPs with **zero loss of optimality**.
 
 ### Why Headcount Rose `+19.4%` While Payroll Rose Only `+5.0%`
@@ -71,7 +71,7 @@ $$\bar{c}_p = c_p - \sum_{f \in p^{\text{op}}} \pi_f$$
 
 ## 3. Stage 3 — Integrated Disruption Recovery MILP
 - **Chain-based Set-Partitioning MILP:** `z_{r,c}` assigns at most 1 legal FDTL recovery chain (1–3 flights, bounded slack delay, swap, or inter-hub deadhead) per resource `r`, while `cancel_f ∈ {0,1}` allows **selective cancellation** of low-revenue spoke legs (`6E202`, `AMD→BOM`, `150 pax`, `₹11.92L`) to rescue high-value trunks.
-- **Why `0.103s` solve time matters:** In a live OCC during dense `DEL` fog, dispatchers cannot wait 20 minutes for a solver; sub-second MILP re-optimization enables rolling-horizon **what-if sensitivity** (e.g., testing +30m/+60m fog extension).
+- **Why `0.111s` solve time matters:** In a live OCC during dense `DEL` fog, dispatchers cannot wait 20 minutes for a solver; sub-second MILP re-optimization enables rolling-horizon **what-if sensitivity** (e.g., testing +30m/+60m fog extension). *(Note: comparison baseline cancels all 36 disrupted flights.)*
 
 ---
 
@@ -84,7 +84,7 @@ $$\bar{c}_p = c_p - \sum_{f \in p^{\text{op}}} \pi_f$$
    *A:* Expand the DAG across a 4-day time-space network with **hotel-layover rest arcs** (connecting end of day $d$ to start of day $d+1$ at the same non-base airport if gap $\ge$ min daily rest), tracking cumulative trip FDP/rest days as extra RCSP resources.
 4. **Q: How did you validate your model has zero data leakage or fake improvements?**  
    *A:* Deterministic `seed=42`, hard FDTL legality checks inside both Stage 1 pricing and Stage 2 cyclic bidline validation, zero artificial slack at convergence (`slack_sum = 0.0`), zero uncovered legs/pairing-days, and transparent cost assumptions logged directly in `outputs/results/*.json`.
-5. **Q: Why is `0.103s` recovery cost `₹71.43L` dominated by passenger delay cost (`₹55.20L`)?**  
+5. **Q: Why is `0.111s` recovery cost `₹71.43L` dominated by passenger delay cost (`₹55.20L`)?**  
    *A:* Because we deliberately chose realistic domestic delay friction (`₹12/pax-min` = `₹720/pax-hr`) so the MILP accurately trades off delay against cancellation (`~₹14–18L/leg`), rather than falsely assuming delaying 190 passengers by 3 hours is "free"!
 6. **Q: Why didn't you include cabin crew?**  
    *A:* Cockpit crew (Capt + FO) is the binding FDTL bottleneck (public March 2026 scale: 5,786 pilots vs 11,203 cabin crew). Extending to cabin crew uses the exact same formulation with slightly higher complement counts (`4–5` per aircraft) and separate qualification/purser constraints.

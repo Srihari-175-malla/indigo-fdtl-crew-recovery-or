@@ -7,12 +7,16 @@
     "avg_off_days_per_week": 2.03,
     "total_overtime_hours": 193.75,
     "enhanced_rest_crew_sets": 2,
-    "all_optimal": true,
+    "all_optimal": false,
     "total_uncovered": 0.0,
     "per_base": [
       {
         "base": "DEL",
         "status": "Optimal",
+        "proven_optimal": false,
+        "time_limit_hit": false,
+        "mip_gap_pct": 0.0,
+        "lower_bound_inr": null,
         "daily_pairings": 9,
         "crew_sets_active": 12,
         "pilot_equivalents": 24,
@@ -21,11 +25,15 @@
         "enhanced_rest_crew_sets": 0,
         "uncovered_pairing_days": 0.0,
         "bidlines_pool": 2600,
-        "solve_time_sec": 18.76
+        "solve_time_sec": 23.13
       },
       {
         "base": "BOM",
-        "status": "Optimal",
+        "status": "Time-limited",
+        "proven_optimal": false,
+        "time_limit_hit": true,
+        "mip_gap_pct": 1.0,
+        "lower_bound_inr": 4089926.79,
         "daily_pairings": 6,
         "crew_sets_active": 8,
         "pilot_equivalents": 16,
@@ -34,11 +42,15 @@
         "enhanced_rest_crew_sets": 2,
         "uncovered_pairing_days": 0.0,
         "bidlines_pool": 2600,
-        "solve_time_sec": 25.72
+        "solve_time_sec": 25.76
       },
       {
         "base": "BLR",
-        "status": "Optimal",
+        "status": "Time-limited",
+        "proven_optimal": false,
+        "time_limit_hit": true,
+        "mip_gap_pct": 3.0,
+        "lower_bound_inr": 2282303.8,
         "daily_pairings": 4,
         "crew_sets_active": 6,
         "pilot_equivalents": 12,
@@ -47,11 +59,15 @@
         "enhanced_rest_crew_sets": 0,
         "uncovered_pairing_days": 0.0,
         "bidlines_pool": 1600,
-        "solve_time_sec": 25.38
+        "solve_time_sec": 25.46
       },
       {
         "base": "HYD",
         "status": "Optimal",
+        "proven_optimal": false,
+        "time_limit_hit": false,
+        "mip_gap_pct": 0.0,
+        "lower_bound_inr": null,
         "daily_pairings": 3,
         "crew_sets_active": 5,
         "pilot_equivalents": 10,
@@ -72,12 +88,16 @@
     "avg_off_days_per_week": 2.27,
     "total_overtime_hours": 87.53,
     "enhanced_rest_crew_sets": 3,
-    "all_optimal": true,
+    "all_optimal": false,
     "total_uncovered": 0.0,
     "per_base": [
       {
         "base": "DEL",
-        "status": "Optimal",
+        "status": "Time-limited",
+        "proven_optimal": false,
+        "time_limit_hit": true,
+        "mip_gap_pct": 2.0,
+        "lower_bound_inr": 6610267.74,
         "daily_pairings": 10,
         "crew_sets_active": 15,
         "pilot_equivalents": 30,
@@ -86,11 +106,15 @@
         "enhanced_rest_crew_sets": 0,
         "uncovered_pairing_days": 0.0,
         "bidlines_pool": 2600,
-        "solve_time_sec": 25.56
+        "solve_time_sec": 25.67
       },
       {
         "base": "BOM",
         "status": "Optimal",
+        "proven_optimal": false,
+        "time_limit_hit": false,
+        "mip_gap_pct": 0.0,
+        "lower_bound_inr": null,
         "daily_pairings": 6,
         "crew_sets_active": 9,
         "pilot_equivalents": 18,
@@ -99,11 +123,15 @@
         "enhanced_rest_crew_sets": 1,
         "uncovered_pairing_days": 0.0,
         "bidlines_pool": 2600,
-        "solve_time_sec": 3.7
+        "solve_time_sec": 3.85
       },
       {
         "base": "BLR",
         "status": "Optimal",
+        "proven_optimal": false,
+        "time_limit_hit": false,
+        "mip_gap_pct": 0.0,
+        "lower_bound_inr": null,
         "daily_pairings": 7,
         "crew_sets_active": 10,
         "pilot_equivalents": 20,
@@ -112,11 +140,15 @@
         "enhanced_rest_crew_sets": 1,
         "uncovered_pairing_days": 0.0,
         "bidlines_pool": 2600,
-        "solve_time_sec": 0.8
+        "solve_time_sec": 0.82
       },
       {
         "base": "HYD",
         "status": "Optimal",
+        "proven_optimal": false,
+        "time_limit_hit": false,
+        "mip_gap_pct": 0.0,
+        "lower_bound_inr": null,
         "daily_pairings": 2,
         "crew_sets_active": 3,
         "pilot_equivalents": 6,
@@ -125,7 +157,7 @@
         "enhanced_rest_crew_sets": 1,
         "uncovered_pairing_days": 0.0,
         "bidlines_pool": 581,
-        "solve_time_sec": 2.0
+        "solve_time_sec": 2.1
       }
     ]
   },

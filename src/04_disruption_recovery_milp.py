@@ -461,7 +461,7 @@ def plot_stage3(actions_df: pd.DataFrame, summary: dict, out_path: Path) -> None
         ("Cancelled", "#DC2626"),
     ]
 
-    x_labels = ["Naive FIFO\nCancellation", "Optimized\nRecovery MILP"]
+    x_labels = ["Baseline: Cancel All\nDisrupted Flights", "Optimized\nRecovery MILP"]
     left_bar = [0, 0, 0, 0, n_tot]  # baseline cancels 100% of disrupted flights
     right_bar = [counts.get(k, 0) for k, _ in cats_order]
 
@@ -526,7 +526,7 @@ def plot_stage3(actions_df: pd.DataFrame, summary: dict, out_path: Path) -> None
     ax2.legend(frameon=True, facecolor="#F8FAFC", edgecolor="#CBD5E1", fontsize=8.0, loc="upper center", ncol=2, bbox_to_anchor=(0.5, -0.17))
 
     fig.suptitle(
-        "Stage 3: Acute Winter-Fog & Sick-Call Disruption Recovery — Naive Baseline vs. Integrated MILP",
+        "Stage 3: Acute Winter-Fog & Sick-Call Disruption Recovery — Cancel-All Baseline vs. MILP",
         fontsize=13.2, fontweight="bold", color="#0F172A", y=0.99,
     )
     plt.tight_layout(rect=[0, 0.10, 1, 0.94])
@@ -744,7 +744,7 @@ def main() -> None:
 
     print("[04_disruption_recovery_milp] Completed Integrated Disruption Recovery MILP.")
     print(f"  - Disruption Wave   : {len(dis_pairings)} pairings ({n_dis_flights} flight legs) | {len(chains)} feasible chains | status={status} ({solve_sec:.3f}s)")
-    print(f"  - Baseline (FIFO)   : {n_dis_flights} cancelled | ₹{base_cancel_cost:,.0f} | {base_pax_dis_min:,.0f} pax-min")
+    print(f"  - Baseline (Cancel All): {n_dis_flights} cancelled | ₹{base_cancel_cost:,.0f} | {base_pax_dis_min:,.0f} pax-min")
     print(f"  - MILP Recovery     : {len(cancelled_ids)} cancelled, {n_saved} saved ({summary['impact']['flights_saved_pct']:.1f}%) | ₹{milp_obj:,.0f} | {tot_pax_dis_min:,.0f} pax-min")
     print(f"  - Value Created     : Net saved ₹{net_cost_avoided:,.0f} ({summary['impact']['net_cost_reduction_pct']:.1f}%) | Cancel cost avoided ₹{cancel_cost_avoided:,.0f} | Pax-min cut {summary['impact']['pax_disruption_min_cut_pct']:.1f}%")
     print(f"  - Action Breakdown  : {action_counts}")

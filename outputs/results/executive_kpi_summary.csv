@@ -7,14 +7,15 @@ Stage 1: Pairing (ColGen),LP-to-IP Integrality Gap (L / R),0.00% / 0.00%
 Stage 1: Pairing (ColGen),Avg Crew Utilization (L -> R),67.5% -> 63.5%
 Stage 1: Pairing (ColGen),Deadhead & Hotel Cost / Day (L -> R),₹0.22L -> ₹1.57L
 Stage 2: 7-Day Rostering,Active Weekly Roster Sets (L -> R),31 -> 37 (+19.4%)
+Stage 2: 7-Day Rostering,Solver Status (8 Base x Regime),5/8 Optimal; rest time-limited (25s)
 Stage 2: 7-Day Rostering,Pilot Equivalents Required (L -> R),62 -> 74 (+12 pilots)
 Stage 2: 7-Day Rostering,Avg Off Days / Week (L -> R),2.03 -> 2.27 days
 Stage 2: Reserve Monte Carlo,Optimal Reserve Buffer Ratio,17.5% (13 pilots)
 Stage 2: Reserve Monte Carlo,Expected Weekly Cost @ Optimal Buffer,₹34.44L/wk (P95 ₹82.70L)
 Stage 2: Reserve Monte Carlo,Savings vs. 5% Under-Buffered Roster,₹28.00L/wk (44.8%)
 Stage 3: Disruption Recovery,Disrupted Pairings / Flight Legs,12 pairings / 36 legs
-Stage 3: Disruption Recovery,Flights Saved (vs. Naive Cancel),35/36 (97.2%)
+Stage 3: Disruption Recovery,Flights Saved (vs. Cancel-All),35/36 (97.2%)
 Stage 3: Disruption Recovery,Cancellation Cost Avoided,₹497.81L
 Stage 3: Disruption Recovery,Net Total Disruption Cost Saved,₹438.30L (86.0% cut)
 Stage 3: Disruption Recovery,Passenger-Disruption Minutes Cut,"1,754,680 min (77.3%)"
-Stage 3: Disruption Recovery,Recovery MILP Solve Time,0.103 sec (Optimal)
+Stage 3: Disruption Recovery,Recovery MILP Solve Time,0.111 sec (Optimal)
