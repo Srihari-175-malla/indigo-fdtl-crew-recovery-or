@@ -34,8 +34,8 @@ It quantifies the exact operational and financial impact of the **December 2025 
 | **Stage 1: Pairing (ColGen)** | Avg Crew Utilization (Legacy → Revised) | `67.5% → 63.5%` (`-4.0 pp`) |
 | **Stage 1: Pairing (ColGen)** | Deadhead & Hotel Cost / Day (Legacy → Revised) | `₹21,600 → ₹1,57,500` (`+629%`) |
 | **Stage 2: 7-Day Rostering** | Active Weekly Roster Sets (Legacy → Revised) | **`31 → 37 (+19.4%)`** (`62 → 74` pilots, `+12`) |
-| **Stage 2: 7-Day Rostering** | Solver Status (8 Base × Regime MILPs, 25s limit) | **5/8 proven `Optimal`**; 3 **time-limited**: Legacy `BOM` (`0.80%` gap), Legacy `BLR` (`2.80%` gap), Revised `DEL` (`1.49%` gap) |
-| **Stage 2: 7-Day Rostering** | Weekly Roster Cost (Legacy → Revised) | `₹149.24L → ₹156.64L/wk` (`+5.0%`; OT cut **54.8%**) |
+| **Stage 2: 7-Day Rostering** | Solver Status (8 Base × Regime MILPs, 25s limit) | **5/8 proven `Optimal`** (`proven_optimal: true`); 3 **time-limited**: Legacy `BOM` (`0.80%` gap), Legacy `BLR` (`2.76%` gap), Revised `DEL` (`1.30%` gap)* |
+| **Stage 2: 7-Day Rostering** | Weekly Roster Cost (Legacy → Revised) | `₹149.24L → ₹156.51L/wk` (`+4.9%`; OT cut **56.3%**, `193.75h → 84.59h`) |
 | **Stage 2: 7-Day Rostering** | Avg Weekly Block Hours / Off Days | `28.2h → 23.9h/wk` \| `2.03 → 2.27` off days/wk |
 | **Stage 2: Reserve Monte Carlo** | Optimal Reserve Buffer Ratio (500 trials, CRN) | **`17.5%`** (`13` pilots \| `87.4%` absorbed) |
 | **Stage 2: Reserve Monte Carlo** | Expected Weekly Cost @ Optimal Buffer | **`₹34.44L/wk`** (P95 `₹82.70L` \| P95-opt: `22.5%`) |
@@ -45,7 +45,9 @@ It quantifies the exact operational and financial impact of the **December 2025 
 | **Stage 3: Disruption Recovery** | Cancellation Cost Avoided | **`₹497.81L`** |
 | **Stage 3: Disruption Recovery** | Net Total Disruption Cost Saved | **`₹438.30L (86.0% cut)`** (`₹509.73L → ₹71.43L`) |
 | **Stage 3: Disruption Recovery** | Passenger-Disruption Minutes Cut | **`1,754,680 min (77.3% cut)`** |
-| **Stage 3: Disruption Recovery** | Recovery MILP Solve Time | **`0.111 sec`** (`Optimal`) |
+| **Stage 3: Disruption Recovery** | Recovery MILP Solve Time | **`0.089 sec`** (`Optimal`) |
+
+*\*Note: Time-limited CBC incumbents, gaps, and solve times (25s limit) can vary by machine and CPU load.*
 
 ---
 
@@ -97,14 +99,14 @@ pip install -r requirements.txt
 python src/run_all.py
 ```
 
-Total end-to-end runtime: **~129 seconds** (Stage 1: ~11.9s, Stage 2: ~117s including 8 base×regime bidline MILPs [5 proven Optimal, 3 time-limited at 25s with 0.80%–2.80% gap] + 500-trial CRN Monte Carlo, Stage 3: ~0.111s).
+Total end-to-end runtime: **~347 seconds** on this run (Stage 1: ~199s, Stage 2: ~148s including 8 base×regime bidline MILPs [5 proven Optimal, 3 time-limited at 25s with 0.80%–2.76% gap] + 500-trial CRN Monte Carlo, Stage 3: ~0.089s; runtimes and time-limited results can vary by machine).
 
 ---
 
 ## Methodology Highlights
 1. **True Column Generation (`src/02_crew_pairing_colgen.py`):** Solves the Set-Covering RMP LP in `PuLP` (`CBC`), extracts flight-coverage dual prices $\pi_f$, and runs exact topological label-setting RCSP dynamic programming over the strictly acyclic flight-connection DAG with exact 6-resource Pareto dominance (including a convex Minimum Pay Guarantee floor). Certifies optimality when $\min_p \bar{c}_p = 0$.
 2. **Symmetry-Free Bidline Rostering + CRN Monte Carlo (`src/03_reserve_rostering_milp.py`):** Avoids `M!` pilot-index symmetry via block-angular per-base **Set-Partitioning MILPs** over exact FDTL-legal 7-day cyclic bidlines (`36h/48h` vs `48h/60h` weekly rest, `≤2` consecutive night duties, `35h` 7-day flight-time cap). Couples with a **500-trial Common Random Numbers Monte Carlo** sweep across `5%–25%` reserve ratios.
-3. **Sub-Second Disruption Recovery (`src/04_disruption_recovery_milp.py`):** Generates `1,046` FDTL-legal recovery chains (1–3 flights) combining hub reserve callouts, cross-pairing crew swaps, inter-hub deadheads, and bounded slack delays, solving a Set-Partitioning MILP with selective cancellation to proven optimality in `0.111s` against a baseline that **cancels all disrupted flights** (`36/36`).
+3. **Sub-Second Disruption Recovery (`src/04_disruption_recovery_milp.py`):** Generates `1,046` FDTL-legal recovery chains (1–3 flights) combining hub reserve callouts, cross-pairing crew swaps, inter-hub deadheads, and bounded slack delays, solving a Set-Partitioning MILP with selective cancellation to proven optimality in `0.089s` against a baseline that **cancels all disrupted flights** (`36/36`).
 
 ## Deeper Reading
 - [Executive Case Brief (1-Page COO Memo)](docs/EXECUTIVE_CASE_BRIEF.md)

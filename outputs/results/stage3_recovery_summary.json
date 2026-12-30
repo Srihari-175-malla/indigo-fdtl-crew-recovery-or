@@ -15,7 +15,7 @@
   },
   "milp_recovery": {
     "status": "Optimal",
-    "solve_time_sec": 0.111,
+    "solve_time_sec": 0.089,
     "flights_cancelled": 1,
     "flights_saved": 35,
     "action_breakdown": {

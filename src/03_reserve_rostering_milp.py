@@ -291,7 +291,10 @@ def solve_base_roster(
     m_obj = re.search(r"Objective value:\s*([0-9eE.+\-]+)", cbc_log)
     m_lb = re.search(r"Lower bound:\s*([0-9eE.+\-]+)", cbc_log)
     m_gap = re.search(r"Gap:\s*([0-9eE.+\-]+)", cbc_log)
-    proven_opt = ("Optimal - objective value" in cbc_log) and not time_limit_hit
+    proven_opt = (
+        ("Optimal solution found" in cbc_log)
+        or ("Optimal - objective value" in cbc_log)
+    ) and not time_limit_hit
 
     lower_bound = float(m_lb.group(1)) if m_lb else None
     incumbent = float(m_obj.group(1)) if m_obj else None

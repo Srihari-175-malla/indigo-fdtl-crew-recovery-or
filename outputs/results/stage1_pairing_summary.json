@@ -35,7 +35,7 @@
       "mean": 22864.4,
       "max": 70200.0
     },
-    "solve_time_sec": 10.62
+    "solve_time_sec": 194.18
   },
   "revised": {
     "regime": "revised",
@@ -73,7 +73,7 @@
       "mean": 26759.47,
       "max": 79425.0
     },
-    "solve_time_sec": 1.23
+    "solve_time_sec": 4.64
   },
   "delta": {
     "pairing_cost_diff_inr_daily": 280444.99,
