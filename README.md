@@ -83,8 +83,7 @@ indigo-fdtl-crew-recovery-or/
 │   ├── charts/                       # 300 DPI publication-grade PNG charts
 │   └── results/                      # Full CSV & JSON outputs from every stage
 ├── docs/
-│   ├── EXECUTIVE_CASE_BRIEF.md       # 1-page Airline COO & OR brief
-│   └── INTERVIEW_DEFENSE_NOTES.md    # Pure-OR math, proofs, & interview Q&A
+│   └── EXECUTIVE_CASE_BRIEF.md       # 1-page Airline COO & OR brief
 ├── requirements.txt
 ├── .gitignore
 └── README.md
@@ -110,7 +109,6 @@ Total end-to-end runtime: **~347 seconds** on this run (Stage 1: ~199s, Stage 2:
 
 ## Deeper Reading
 - [Executive Case Brief (1-Page COO Memo)](docs/EXECUTIVE_CASE_BRIEF.md)
-- [Pure-OR Interview Defense Notes](docs/INTERVIEW_DEFENSE_NOTES.md)
 
 ## Known Simplifications & Scope
 - Single cockpit unit modeled as **crew set (1 Captain + 1 First Officer)**; cabin crew (`11,203` public headcount) excluded since pilots are the binding FDTL bottleneck.
